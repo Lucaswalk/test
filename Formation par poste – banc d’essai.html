@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Formation par poste – banc d’essai</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F3F3F1;--surface:#FFFFFF;--line:#DADAD6;--ink:#1C1D1F;--muted:#62646A;
+  --red:#B8312A;--red-soft:#F6DEDA;--green:#1F7A45;--green-soft:#DDF0E3;--amber:#A86200;--amber-soft:#FBEBD2;--grey-soft:#ECECEA;
+  color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#17181A;--surface:#212225;--line:#36383C;--ink:#ECECEA;--muted:#A3A5AA;
+  --red:#E2574C;--red-soft:#43231F;--green:#5CC287;--green-soft:#1D3527;--amber:#E5A24A;--amber-soft:#3B2C17;--grey-soft:#2A2B2E;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#17181A;--surface:#212225;--line:#36383C;--ink:#ECECEA;--muted:#A3A5AA;
+  --red:#E2574C;--red-soft:#43231F;--green:#5CC287;--green-soft:#1D3527;--amber:#E5A24A;--amber-soft:#3B2C17;--grey-soft:#2A2B2E;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Barlow,"Segoe UI",Arial,sans-serif}
+h1,h2,h3{font-family:"Barlow Semi Condensed",Barlow,Arial,sans-serif;margin:0;line-height:1.15}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:3px solid var(--red)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+.bar{max-width:1280px;margin:0 auto;padding:10px 18px;display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}
+.bar h1{font-size:22px;margin-right:auto}
+.bar h1 small{display:block;font:500 12.5px Barlow,Arial,sans-serif;color:var(--muted)}
+.roles{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.roles button{border:0;background:transparent;padding:7px 12px;text-align:left;line-height:1.15}
+.roles button+button{border-left:1px solid var(--line)}
+.roles button b{display:block;font-weight:600}
+.roles button span{font-size:12px;color:var(--muted)}
+.roles button[aria-pressed="true"]{background:var(--red);color:#fff}
+.roles button[aria-pressed="true"] span{color:#fff;opacity:.85}
+.tools{display:flex;gap:10px;align-items:center;font-size:13px;color:var(--muted)}
+.tools input{border:1px solid var(--line);border-radius:6px;padding:4px 6px;background:var(--surface)}
+.ghost{border:1px solid var(--line);background:transparent;border-radius:6px;padding:5px 10px;font-size:13px}
+nav.tabs{max-width:1280px;margin:0 auto;padding:0 18px;display:flex;gap:4px}
+nav.tabs button{border:0;background:none;padding:8px 12px 9px;font-weight:600;color:var(--muted);border-bottom:3px solid transparent;margin-bottom:-3px}
+nav.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--ink)}
+main{max-width:1280px;margin:0 auto;padding:18px}
+.layout{display:grid;grid-template-columns:230px 1fr;gap:18px;align-items:start}
+.agents{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px;position:sticky;top:120px}
+.agents input{width:100%;border:1px solid var(--line);border-radius:6px;padding:6px 8px;background:var(--bg);margin-bottom:6px}
+.agents button{display:flex;width:100%;justify-content:space-between;align-items:center;border:0;background:none;padding:7px 8px;border-radius:6px;text-align:left}
+.agents button[aria-current="true"]{background:var(--grey-soft);font-weight:600}
+.agents button em{font-style:normal;font-size:12px;color:var(--green);font-weight:600}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 20px}
+.panel h2{font-size:26px}
+.sub{color:var(--muted);font-size:13.5px;margin:2px 0 14px}
+.postes{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.postes button{border:1px solid var(--line);background:var(--bg);border-radius:20px;padding:5px 12px;font-size:13.5px;display:flex;gap:7px;align-items:center}
+.postes button[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--surface)}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--line);flex:none}
+.dot.pret{background:var(--green)}.dot.hab{background:var(--green);box-shadow:0 0 0 2px var(--surface),0 0 0 3.5px var(--green)}.dot.cours{background:var(--amber)}
+.verdict{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;padding:14px 16px;border-radius:8px;background:var(--bg);margin-bottom:16px}
+.verdict h3{font-size:19px}
+.verdict p{margin:2px 0 0;font-size:13.5px;color:var(--muted)}
+.gauge{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:9px}
+.gauge i{display:block;height:100%;background:var(--green);transition:width .3s}
+.hab{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:6px 11px;font-size:13.5px;font-weight:600}
+.btn.on.habilite{background:var(--green);border-color:var(--green);color:#fff}
+.btn.on.en_formation{background:var(--amber);border-color:var(--amber);color:#fff}
+.btn.on.retire{background:var(--red);border-color:var(--red);color:#fff}
+.btn:disabled,.choice button:disabled{opacity:.45;cursor:not-allowed}
+.prereq{border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin-bottom:16px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:14px}
+.prereq input{border:1px solid var(--line);border-radius:6px;padding:4px 6px;background:var(--bg)}
+.state{font-weight:600;font-size:13px;padding:2px 8px;border-radius:10px}
+.state.ok{background:var(--green-soft);color:var(--green)}.state.ko{background:var(--red-soft);color:var(--red)}
+details.dom{border-top:1px solid var(--line)}
+details.dom>summary{list-style:none;display:flex;gap:12px;align-items:baseline;padding:11px 2px;cursor:pointer}
+details.dom>summary::-webkit-details-marker{display:none}
+details.dom>summary h3{font-size:18px}
+details.dom>summary .who{font-size:12.5px;color:var(--muted)}
+details.dom>summary .count{margin-left:auto;font-size:13px;font-weight:600;color:var(--muted);white-space:nowrap}
+details.dom>summary .count.full{color:var(--green)}
+.tag{font-size:11.5px;font-weight:600;padding:1px 6px;border-radius:4px;background:var(--amber-soft);color:var(--amber)}
+.comp{display:grid;grid-template-columns:1fr auto;gap:4px 14px;padding:9px 2px 9px 14px;border-left:3px solid transparent;margin-bottom:2px}
+.comp.cle{border-left-color:var(--red)}
+.comp .x{font-size:14.5px}
+.comp.cle .x{font-weight:600}
+.comp .meta{grid-column:1;font-size:12.5px;color:var(--muted)}
+.comp .meta .late{color:var(--red);font-weight:600}
+.choice{grid-row:1/span 2;grid-column:2;display:flex;gap:4px;align-self:center}
+.choice button{border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:5px 9px;font-size:13px}
+.choice button.on.acquis{background:var(--green);border-color:var(--green);color:#fff}
+.choice button.on.a_consolider{background:var(--amber);border-color:var(--amber);color:#fff}
+.section-title{font-size:15px;color:var(--muted);margin:22px 0 4px;font-family:Barlow,Arial,sans-serif;font-weight:600}
+.scroll{overflow-x:auto}
+table.plan{border-collapse:separate;border-spacing:0;width:100%;font-size:13.5px}
+table.plan th,table.plan td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+table.plan th{font-weight:600;color:var(--muted);font-size:12.5px;vertical-align:bottom;white-space:normal;min-width:92px}
+table.plan td:first-child,table.plan th:first-child{position:sticky;left:0;background:var(--surface);font-weight:600}
+.chip{display:inline-block;padding:2px 8px;border-radius:10px;font-size:12.5px;font-weight:600}
+.chip.hab{background:var(--green);color:#fff}.chip.pret{background:var(--green-soft);color:var(--green)}
+.chip.cours{background:var(--amber-soft);color:var(--amber)}.chip.ret{background:var(--red-soft);color:var(--red)}.chip.non{color:var(--muted)}
+.matrix td{text-align:center}
+.matrix td:first-child{text-align:left}
+.m-i{background:var(--red);color:#fff;font-weight:700;border-radius:4px;padding:1px 7px}
+.m-s{background:var(--red-soft);color:var(--red);font-weight:700;border-radius:4px;padding:1px 7px}
+.note{font-size:13px;color:var(--muted);margin-top:10px}
+.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--surface);padding:8px 14px;border-radius:8px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1;pointer-events:auto}
+.toast button{margin-left:12px;border:0;background:var(--surface);color:var(--ink);border-radius:5px;padding:3px 9px;font-weight:600}
+.quick{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:-4px 0 14px}
+.qbtn{border:0;background:var(--green);color:#fff;border-radius:7px;padding:8px 14px;font-weight:600;font-size:14px}
+.qbtn:disabled{background:var(--line);color:var(--muted);cursor:not-allowed}
+.switch{display:flex;gap:6px;align-items:center;font-size:13.5px;color:var(--muted)}
+.domall{border:1px solid var(--green);color:var(--green);background:transparent;border-radius:6px;padding:3px 9px;font-size:12.5px;font-weight:600}
+.alldone{font-size:13px;color:var(--green);padding:6px 2px 10px 14px}
+.seance{display:grid;grid-template-columns:1.3fr 1fr;gap:18px}
+.seance h3{font-size:17px;margin:4px 0 8px}
+.seance select{width:100%;border:1px solid var(--line);border-radius:6px;padding:7px 8px;background:var(--bg);font-size:14.5px}
+.ck{display:flex;gap:9px;align-items:flex-start;padding:6px 4px;border-bottom:1px solid var(--line);font-size:14px}
+.ck input{margin-top:3px;width:17px;height:17px;flex:none}
+.ck.k span{font-weight:600}
+.mini{border:0;background:none;color:var(--red);font-weight:600;font-size:13px;padding:2px 0}
+.recap{margin-top:16px;padding:14px;border-radius:8px;background:var(--bg);display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+@media (max-width:820px){.seance{grid-template-columns:1fr}}
+@media (max-width:820px){.layout{grid-template-columns:1fr}.agents{position:static;display:flex;flex-wrap:wrap;gap:4px}.agents input{flex-basis:100%}.agents button{width:auto;gap:6px}.verdict{grid-template-columns:1fr}.hab{justify-content:flex-start}.roles{width:100%}.roles button{flex:1}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <h1>Formation par poste<small>Banc d’essai – les données restent dans ce navigateur</small></h1>
+    <div class="roles" role="group" aria-label="Je teste en tant que">
+      <button data-role="responsable_site"><b>Lucas</b><span>responsable site IHEID</span></button>
+      <button data-role="responsable_ope"><b>Laurent</b><span>RH / responsable opé.</span></button>
+      <button data-role="planificateur"><b>Guillaume</b><span>planificateur</span></button>
+    </div>
+    <div class="tools">
+      <label>Date du jour <input type="date" id="today"></label>
+      <button class="ghost" id="reset">Tout effacer</button>
+    </div>
+  </div>
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-tab="agent">Fiche agent</button>
+    <button role="tab" data-tab="seance">Séance groupée</button>
+    <button role="tab" data-tab="plan">Vue planning</button>
+    <button role="tab" data-tab="ref">Exigences par poste</button>
+  </nav>
+</header>
+<main id="main"></main>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const DATA={"postes": [{"id": "regm_jour", "nom": "REGM Jour", "horaire": "06:30 – 15:15", "sites": "REGM", "fin": null}, {"id": "regm_nuit", "nom": "REGM Nuit", "horaire": "19:30 – 06:30", "sites": "REGM, MSF, Villa Barton (ouverture), Moynier", "fin": null}, {"id": "iheid_soir", "nom": "IHEID Soir Semaine", "horaire": "15:00 – 23:00", "sites": "REGM, Rothschild, Moynier, Villa Barton (fermeture), MDP, MDE", "fin": null}, {"id": "patrouille_iheid", "nom": "Patrouille IHEID + Hôpital", "horaire": "23:00 – 06:25", "sites": "MSF, Villa Barton, MDP, MDE, Grange-Canal, Clair-Matin, Rothschild, HDLT", "fin": null}, {"id": "patrouille_ergon", "nom": "Patrouille ERGON", "horaire": "17:30 – 04:10", "sites": "Collex, DLCC, Papeterie, Bellevue, Seujet, CTN, MSF, MDP", "fin": null}, {"id": "mdp_filtrage", "nom": "Semaine Journée MDP Filtrage", "horaire": "06:30 – 09:25", "sites": "Rothschild, Moynier, Villa Barton (ouverture), MDP", "fin": "2026-12-20"}, {"id": "regm_nuit_we", "nom": "REGM Nuit Week-End", "horaire": "19:30 – 06:30", "sites": "Missions à fournir (pas de feuille de route week-end)", "fin": null}], "domaines": [{"id": "regm", "nom": "REGM", "groupe": "IHEID", "role": "responsable_site", "detail": false, "comps": [{"id": "regm-0", "x": "Intervenir sur alarme incendie + supervision APPVISION", "k": true, "src": "REGM_Procedure_Alarme_Feu"}, {"id": "regm-1", "x": "Asservissements après une alarme incendie / journal évènements", "k": true, "src": "REGM_Procedure_Alarme_Feu"}, {"id": "regm-2", "x": "Salto: édition d'un badge, Check in , Check out", "k": true, "src": "Procédure SALTO – badge résident"}, {"id": "regm-3", "x": "Changement de pile : serrures des chambres et lecteurs d'accès", "k": true, "src": "CDC REGM"}, {"id": "regm-4", "x": "Vidéosurveillance de base : afficher les caméras en direct, passer d'une caméra à l'autre, revenir quelques minutes en arrière", "k": true, "src": "CDC REGM"}, {"id": "regm-5", "x": "Connaissance du manuel technique", "k": true, "src": "Manuel technique REGM"}, {"id": "regm-6", "x": "Évacuation : message d'évacuation par la SONO (pas de sirène dans les bâtiments)", "k": true, "src": "REGM_Evacuation_RDZ"}, {"id": "regm-7", "x": "Réarmement de la centrale Aritech et levée de doute", "k": true, "src": "REGM_Procedure_Alarme_Feu"}, {"id": "regm-8", "x": "Remise de badge / clé hors horaires Housing (consigne permanente)", "k": true, "src": "CDC REGM – Consignes permanentes"}, {"id": "regm-9", "x": "Salto: Lecture de porte via ppd", "k": false, "src": "Procédure SALTO – PPD"}, {"id": "regm-10", "x": "Utilisation technique pour event et conférences : ( télé / sono / ordinateur… panneaux , éditions des affiches)", "k": false, "src": "Théâtre REGM"}, {"id": "regm-11", "x": "Lecture Vidéos, type utilisation police. Recherche, enregistrement bavitec", "k": false, "src": null}, {"id": "regm-12", "x": "Ronde de contrôles technique", "k": false, "src": "CDC REGM"}, {"id": "regm-13", "x": "Ronde de fermeture", "k": false, "src": "Ronde de Fermeture REGM"}, {"id": "regm-14", "x": "Contrôle du parking REGM (listing)", "k": false, "src": "Appli RDZ : Vérification des accès résidents IHEID"}, {"id": "regm-15", "x": "Contrôle du fitness (listing)", "k": false, "src": "Appli RDZ : Vérification des accès résidents IHEID"}, {"id": "regm-16", "x": "Gestion d'un évent: Administratif et organisationnel", "k": false, "src": "Théâtre REGM"}, {"id": "regm-17", "x": "Salto : création badge usager avec Zone", "k": false, "src": "Procédure SALTO – usagers"}, {"id": "regm-18", "x": "Gestion et lecture Centrale alarme intrusion", "k": false, "src": null}, {"id": "regm-19", "x": "Recensement des résidents lors d'une évacuation (par nom et par chambre)", "k": false, "src": "Appli recensement évacuation"}, {"id": "regm-20", "x": "Personne bloquée dans un ascenseur : appel Otis et conduite à tenir", "k": false, "src": "CDC REGM"}, {"id": "regm-21", "x": "Contrôles périodiques : extincteurs, éclairages de secours, signalétique (applis RDZ)", "k": false, "src": "Annexe A extincteurs / Annexe B éclairages"}]}, {"id": "mde", "nom": "MDE", "groupe": "IHEID", "role": "responsable_site", "detail": false, "comps": [{"id": "mde-0", "x": "SALTO : création d'un badge d'accès client", "k": true, "src": "Procédure SALTO – badge résident"}, {"id": "mde-1", "x": "Gestion des Check in (emplacement clé appartement)", "k": true, "src": "CDC MDE"}, {"id": "mde-2", "x": "Ronde fermeture / Coursive / Salle PCR", "k": true, "src": "CDC MDE"}, {"id": "mde-3", "x": "Gestion des alarmes incendie et dérangement feu", "k": true, "src": "CDC MDE"}, {"id": "mde-4", "x": "Asservissement incendie", "k": false, "src": "CDC MDE"}, {"id": "mde-5", "x": "Gestion des events, soirées", "k": true, "src": "CDC MDE"}, {"id": "mde-6", "x": "Intervention technique (voir manuel technique)", "k": false, "src": "Manuel technique MDE"}, {"id": "mde-7", "x": "Utilisation videosurveillance (Loge REGM + MDP)", "k": false, "src": "CDC MDE"}, {"id": "mde-8", "x": "Spécificité pour accéder au toit en accompagnement entreprises exterieures", "k": false, "src": "CDC MDE"}, {"id": "mde-9", "x": "Évacuation et point de rassemblement MDE", "k": true, "src": "CDC MDE"}, {"id": "mde-10", "x": "Coffre à clé de l'Admin et remise badge hors horaires Housing (consignes permanentes)", "k": false, "src": "CDC MDE – Consignes permanentes"}]}, {"id": "mdp", "nom": "MDP", "groupe": "IHEID", "role": "responsable_site", "detail": false, "comps": [{"id": "mdp-0", "x": "Ronde de contrôle exterieur", "k": true, "src": "CDC MDP"}, {"id": "mdp-1", "x": "Ronde de fermeture des salles de cours , FAB et de la bibliothèque (et message micro)", "k": true, "src": "CDC MDP"}, {"id": "mdp-2", "x": "Intervention en cas d'incendie", "k": true, "src": "Fiches I.06 à I.08 MDP"}, {"id": "mdp-3", "x": "Situer les Locaux sprinkler et centrale mère", "k": true, "src": "CDC MDP"}, {"id": "mdp-4", "x": "Gestion des problemes techniques des portes automatiques", "k": true, "src": "Annexes T01 à T06 MDP"}, {"id": "mdp-5", "x": "Connaissance exploitation du batiment (présence possible 24h/24)", "k": false, "src": "CDC MDP"}, {"id": "mdp-6", "x": "Centrale incendie Siemens : Utilisation / Intervention / Maintenance", "k": false, "src": "Fiches I.06 à I.08 MDP"}, {"id": "mdp-7", "x": "Gestion des E.P.I. (fichier matériel, présence personnel EPi, fichier EPI)", "k": false, "src": "CDC MDP"}, {"id": "mdp-8", "x": "Surveillance en ligne des caméras", "k": false, "src": "CDC MDP"}, {"id": "mdp-9", "x": "Connaissance affichage SIEMENS (ex : 30294)", "k": false, "src": "Fiches I.06 à I.08 MDP"}, {"id": "mdp-10", "x": "Asservissement incendie", "k": false, "src": "Annexes T01 à T06 MDP"}, {"id": "mdp-11", "x": "Gestion d'un évent: Administratif et organisationnel", "k": false, "src": "CDC MDP"}, {"id": "mdp-12", "x": "Temporisations t1/t2, rappel ascenseurs et remise en service après alarme", "k": false, "src": "Fiches I.06 à I.08 MDP"}, {"id": "mdp-13", "x": "Personne interdite de site : conduite à tenir (appel 117)", "k": false, "src": "Annexe S.03 MDP"}]}, {"id": "rothschild", "nom": "Rothschild", "groupe": "IHEID", "role": "responsable_site", "detail": false, "comps": [{"id": "rothschild-0", "x": "Rothschild ronde de contrôle et de fermeture", "k": true, "src": "CDC Rothschild"}, {"id": "rothschild-1", "x": "Rothschild : Connaissance exploitation du batiment, locataires…", "k": false, "src": "CDC Rothschild"}]}, {"id": "moynier", "nom": "Moynier", "groupe": "IHEID", "role": "responsable_site", "detail": false, "comps": [{"id": "moynier-0", "x": "Moynier ronde de contrôle avt et ap minuit", "k": true, "src": "CDC Moynier"}, {"id": "moynier-1", "x": "Moynier intervention sur alarme incendie ou dérangement", "k": false, "src": "CDC Moynier"}, {"id": "moynier-2", "x": "Moynier : Connaissance exploitation du batiment (présence possible 24h/24)", "k": false, "src": "CDC Moynier"}]}, {"id": "barton", "nom": "Villa Barton et AJF", "groupe": "IHEID", "role": "responsable_site", "detail": false, "comps": [{"id": "barton-0", "x": "Barton : Ouverture du site", "k": false, "src": "Annexes A.01 à A.10 Barton"}, {"id": "barton-1", "x": "Ronde de fermeture ( en exploitation), locaux et informatique - Mise sous alarme", "k": true, "src": "Annexes A.01 à A.10 Barton"}, {"id": "barton-2", "x": "Ronde de contrôle extérieure", "k": false, "src": "Annexes A.01 à A.10 Barton"}, {"id": "barton-3", "x": "Barton: intervention sur alarme effraction", "k": false, "src": "Annexes A.01 à A.10 Barton"}, {"id": "barton-4", "x": "Barton: intervention sur alarme incendie", "k": false, "src": "Centrale Incendie AJF Villa Barton"}, {"id": "barton-5", "x": "Barton : bouton d'évacuation SONO et évacuation du site", "k": false, "src": "Centrale Incendie AJF Villa Barton"}]}, {"id": "reflexes", "nom": "Réflexes communs IHEID", "groupe": "Transverse", "role": "responsable_site", "detail": false, "comps": [{"id": "reflexes-0", "x": "Connaître les consignes permanentes du CDC de chaque site", "k": true, "src": "CDC du site – Consignes permanentes"}, {"id": "reflexes-1", "x": "Premiers secours : appel 144, emplacement du défibrillateur et de la trousse", "k": true, "src": null}, {"id": "reflexes-2", "x": "Escalade le week-end : astreinte RDZ, puis responsable site", "k": true, "src": "Logigramme astreinte"}, {"id": "reflexes-3", "x": "Gestion d'une incivilité ou d'une personne extérieure non autorisée", "k": false, "src": null}, {"id": "reflexes-4", "x": "Gestion des clés : trousseaux, boîtes à clés, traçabilité des prêts", "k": false, "src": null}]}, {"id": "rapports", "nom": "Rapports et comptes rendus", "groupe": "Transverse", "role": "responsable_site", "detail": false, "comps": [{"id": "rapports-0", "x": "Utilisation de l'appli RDZ (rapports et événements)", "k": true, "src": null}]}, {"id": "vehicule", "nom": "Véhicule IS / RDZ", "groupe": "Transverse", "role": "responsable_ope", "detail": false, "comps": [{"id": "vehicule-0", "x": "Rapport de prise en compte et réintégration véhicule", "k": true, "src": null}, {"id": "vehicule-1", "x": "Sensibilisation Entretien et nettoyage véhicule", "k": false, "src": null}, {"id": "vehicule-2", "x": "Assurance et dépannage : où trouver les infos ?", "k": false, "src": null}]}, {"id": "astreinte", "nom": "Astreinte RDZ", "groupe": "Transverse", "role": "responsable_ope", "detail": false, "comps": [{"id": "astreinte-0", "x": "Réception appel téléphonique avec logigramme astreinte", "k": true, "src": "Logigramme astreinte"}, {"id": "astreinte-1", "x": "Transmission rapport sécurité", "k": true, "src": null}, {"id": "astreinte-2", "x": "Gestion PDSA et cas-non conforme ( retard / absence)", "k": true, "src": null}, {"id": "astreinte-3", "x": "maitrise des fiches de poste selon poste", "k": false, "src": "Fiche de poste REGM"}]}, {"id": "supervision", "nom": "Supervision de nuit REGM", "groupe": "Poste", "role": "responsable_site", "detail": false, "comps": [{"id": "supervision-0", "x": "Réception et gestion des alarmes et des interventions, en opérateur de centrale", "k": true, "src": "Précision L. Gimenez du 25.11.2026"}, {"id": "supervision-1", "x": "Suivi radio des agents en service", "k": true, "src": "Précision L. Gimenez du 25.11.2026"}, {"id": "supervision-2", "x": "Lecture des rapports et des courriels de la nuit", "k": true, "src": "Précision L. Gimenez du 25.11.2026"}, {"id": "supervision-3", "x": "Respect et contrôle des PDSA", "k": true, "src": "Précision L. Gimenez du 25.11.2026"}, {"id": "supervision-4", "x": "Vérification de la planification, attribution des rôles et des ressources (clés, voitures)", "k": false, "src": "Feuille de route REGM Nuit"}]}, {"id": "admin_regm_jour", "nom": "Tâches administratives REGM Jour", "groupe": "Poste", "role": "responsable_site", "detail": false, "comps": [{"id": "admin_regm_jour-0", "x": "Réponse et traitement des courriels clients", "k": true, "src": "Précision L. Gimenez du 25.11.2026"}, {"id": "admin_regm_jour-1", "x": "Contrôle des réservations de salles (PCR, 8e Morillon…)", "k": true, "src": "Précision L. Gimenez du 25.11.2026"}, {"id": "admin_regm_jour-2", "x": "Mise à jour des listes clients", "k": true, "src": "Précision L. Gimenez du 25.11.2026"}, {"id": "admin_regm_jour-3", "x": "Contrôle et envoi des rapports", "k": true, "src": "Précision L. Gimenez du 25.11.2026"}, {"id": "admin_regm_jour-4", "x": "Contrôle des feuilles de route de nuit et des dénonciations parking", "k": false, "src": "Feuille de route REGM Jour"}]}, {"id": "msf", "nom": "MSF", "groupe": "Autres clients", "role": "responsable_ope", "detail": true, "comps": [{"id": "msf-0", "x": "Accès au site, clés et badges", "k": true, "src": "Fiche d'intervention MSF"}, {"id": "msf-1", "x": "Missions de la feuille de route : rondes, ouvertures, fermetures", "k": true, "src": "Fiche d'intervention MSF"}, {"id": "msf-2", "x": "Intervention sur alarme et levée de doute", "k": true, "src": "Fiche d'intervention MSF"}, {"id": "msf-3", "x": "Contacts du site et escalade", "k": true, "src": "Fiche d'intervention MSF"}, {"id": "msf-4", "x": "Consignes permanentes du CDC", "k": false, "src": "Fiche d'intervention MSF"}]}, {"id": "hdlt", "nom": "HDLT — relève renfort EPI", "groupe": "Autres clients", "role": "responsable_ope", "detail": true, "comps": [{"id": "hdlt-0", "x": "Tâches de la relève renfort EPI — à préciser avec M. Privat", "k": true, "src": "À obtenir"}]}, {"id": "collex", "nom": "Collex", "groupe": "ERGON", "role": "responsable_ope", "detail": true, "comps": [{"id": "collex-0", "x": "Accès au site, clés et badges", "k": true, "src": "CDC Collex"}, {"id": "collex-1", "x": "Missions de la feuille de route : rondes, ouvertures, fermetures", "k": true, "src": "CDC Collex"}, {"id": "collex-2", "x": "Intervention sur alarme et levée de doute", "k": true, "src": "CDC Collex"}, {"id": "collex-3", "x": "Contacts du site et escalade", "k": true, "src": "CDC Collex"}, {"id": "collex-4", "x": "Consignes permanentes du CDC", "k": false, "src": "CDC Collex"}]}, {"id": "dlcc", "nom": "DLCC", "groupe": "Autres clients", "role": "responsable_ope", "detail": false, "comps": [{"id": "dlcc-0", "x": "Positionnement au STOP et orientation des véhicules entre DLCC et Collex", "k": true, "src": "CDC DLCC 01.04.2026"}, {"id": "dlcc-1", "x": "Tenue et équipement de nuit et de pluie", "k": true, "src": "CDC DLCC 01.04.2026"}, {"id": "dlcc-2", "x": "Prise et fin de service auprès du client", "k": true, "src": "CDC DLCC 01.04.2026"}, {"id": "dlcc-3", "x": "Alerte incendie et dégagement des accès secours", "k": true, "src": "CDC DLCC 01.04.2026"}, {"id": "dlcc-4", "x": "Gestion des imprévus : panne de barrière, accident", "k": false, "src": "CDC DLCC 01.04.2026"}, {"id": "dlcc-5", "x": "Fermeture du parking (passage patrouille ERGON)", "k": false, "src": "Feuille de route Patrouille ERGON"}]}, {"id": "papeterie", "nom": "Papeterie", "groupe": "ERGON", "role": "responsable_ope", "detail": true, "comps": [{"id": "papeterie-0", "x": "Accès au site, clés et badges", "k": true, "src": "CDC Papeterie"}, {"id": "papeterie-1", "x": "Missions de la feuille de route : rondes, ouvertures, fermetures", "k": true, "src": "CDC Papeterie"}, {"id": "papeterie-2", "x": "Intervention sur alarme et levée de doute", "k": true, "src": "CDC Papeterie"}, {"id": "papeterie-3", "x": "Contacts du site et escalade", "k": true, "src": "CDC Papeterie"}, {"id": "papeterie-4", "x": "Consignes permanentes du CDC", "k": false, "src": "CDC Papeterie"}]}, {"id": "bellevue", "nom": "Bellevue", "groupe": "ERGON", "role": "responsable_ope", "detail": true, "comps": [{"id": "bellevue-0", "x": "Accès au site, clés et badges", "k": true, "src": "CDC Bellevue"}, {"id": "bellevue-1", "x": "Missions de la feuille de route : rondes, ouvertures, fermetures", "k": true, "src": "CDC Bellevue"}, {"id": "bellevue-2", "x": "Intervention sur alarme et levée de doute", "k": true, "src": "CDC Bellevue"}, {"id": "bellevue-3", "x": "Contacts du site et escalade", "k": true, "src": "CDC Bellevue"}, {"id": "bellevue-4", "x": "Consignes permanentes du CDC", "k": false, "src": "CDC Bellevue"}]}, {"id": "seujet", "nom": "Seujet", "groupe": "ERGON", "role": "responsable_ope", "detail": true, "comps": [{"id": "seujet-0", "x": "Accès au site, clés et badges", "k": true, "src": "CDC Seujet"}, {"id": "seujet-1", "x": "Missions de la feuille de route : rondes, ouvertures, fermetures", "k": true, "src": "CDC Seujet"}, {"id": "seujet-2", "x": "Intervention sur alarme et levée de doute", "k": true, "src": "CDC Seujet"}, {"id": "seujet-3", "x": "Contacts du site et escalade", "k": true, "src": "CDC Seujet"}, {"id": "seujet-4", "x": "Consignes permanentes du CDC", "k": false, "src": "CDC Seujet"}]}, {"id": "ctn", "nom": "CTN", "groupe": "Autres clients", "role": "responsable_ope", "detail": false, "comps": [{"id": "ctn-0", "x": "Loge CTN 16 : accès, désarmement, boîte à clés", "k": true, "src": "CDC CTN 01.04.2026 · A.01"}, {"id": "ctn-1", "x": "Ronde de fermeture et issues de secours", "k": true, "src": "CDC CTN 01.04.2026 · A.02 · A.03"}, {"id": "ctn-2", "x": "Intervention sur alarme et centrales incendie", "k": true, "src": "CDC CTN 01.04.2026 · A.04"}, {"id": "ctn-3", "x": "Sous-sols sans réseau : prévenir le centraliste", "k": true, "src": "CDC CTN 01.04.2026"}, {"id": "ctn-4", "x": "Interventions techniques : pompes de relevage, ascenseur, porte de garage", "k": false, "src": "CDC CTN 01.04.2026 · A.05"}, {"id": "ctn-5", "x": "Rapport et savoir-être", "k": false, "src": "CDC CTN 01.04.2026 · A.06"}]}, {"id": "grange_canal", "nom": "Grange-Canal (Régie Rosset)", "groupe": "Autres clients", "role": "responsable_ope", "detail": true, "comps": [{"id": "grange_canal-0", "x": "Accès au site et périmètre contrôlé", "k": true, "src": "Contrôles parking Régie Rosset"}, {"id": "grange_canal-1", "x": "Contrôle parking et dénonciation", "k": true, "src": "Contrôles parking Régie Rosset"}, {"id": "grange_canal-2", "x": "Rapport de contrôle", "k": false, "src": "Contrôles parking Régie Rosset"}]}, {"id": "clair_matin", "nom": "Clair-Matin (Régie Rosset)", "groupe": "Autres clients", "role": "responsable_ope", "detail": true, "comps": [{"id": "clair_matin-0", "x": "Accès au site et périmètre contrôlé", "k": true, "src": "Contrôles parking Régie Rosset"}, {"id": "clair_matin-1", "x": "Contrôle parking et dénonciation", "k": true, "src": "Contrôles parking Régie Rosset"}, {"id": "clair_matin-2", "x": "Rapport de contrôle", "k": false, "src": "Contrôles parking Régie Rosset"}]}], "exig": {"regm_jour|regm": ["indispensable", false], "regm_jour|mde": ["souhaite", false], "regm_jour|mdp": ["souhaite", false], "regm_jour|rothschild": ["souhaite", false], "regm_jour|moynier": ["souhaite", false], "regm_jour|barton": ["souhaite", false], "regm_jour|reflexes": ["indispensable", false], "regm_jour|rapports": ["indispensable", false], "regm_jour|vehicule": ["souhaite", false], "regm_jour|astreinte": ["indispensable", false], "regm_jour|supervision": ["sans_objet", false], "regm_jour|admin_regm_jour": ["indispensable", true], "regm_jour|msf": ["souhaite", false], "regm_jour|hdlt": ["sans_objet", false], "regm_jour|collex": ["souhaite", false], "regm_jour|dlcc": ["souhaite", false], "regm_jour|papeterie": ["souhaite", false], "regm_jour|bellevue": ["souhaite", false], "regm_jour|seujet": ["souhaite", false], "regm_jour|ctn": ["souhaite", false], "regm_jour|grange_canal": ["indispensable", false], "regm_jour|clair_matin": ["indispensable", false], "regm_nuit|regm": ["indispensable", false], "regm_nuit|mde": ["indispensable", false], "regm_nuit|mdp": ["indispensable", false], "regm_nuit|rothschild": ["indispensable", false], "regm_nuit|moynier": ["indispensable", false], "regm_nuit|barton": ["indispensable", false], "regm_nuit|reflexes": ["indispensable", false], "regm_nuit|rapports": ["indispensable", false], "regm_nuit|vehicule": ["souhaite", false], "regm_nuit|astreinte": ["indispensable", false], "regm_nuit|supervision": ["indispensable", true], "regm_nuit|admin_regm_jour": ["sans_objet", false], "regm_nuit|msf": ["indispensable", false], "regm_nuit|hdlt": ["sans_objet", false], "regm_nuit|collex": ["souhaite", false], "regm_nuit|dlcc": ["souhaite", false], "regm_nuit|papeterie": ["souhaite", false], "regm_nuit|bellevue": ["souhaite", false], "regm_nuit|seujet": ["indispensable", false], "regm_nuit|ctn": ["souhaite", false], "regm_nuit|grange_canal": ["souhaite", false], "regm_nuit|clair_matin": ["souhaite", false], "iheid_soir|regm": ["indispensable", false], "iheid_soir|mde": ["indispensable", false], "iheid_soir|mdp": ["indispensable", false], "iheid_soir|rothschild": ["indispensable", false], "iheid_soir|moynier": ["indispensable", false], "iheid_soir|barton": ["indispensable", false], "iheid_soir|reflexes": ["indispensable", false], "iheid_soir|rapports": ["indispensable", false], "iheid_soir|vehicule": ["indispensable", false], "iheid_soir|astreinte": ["indispensable", false], "iheid_soir|supervision": ["sans_objet", false], "iheid_soir|admin_regm_jour": ["sans_objet", false], "iheid_soir|msf": ["souhaite", false], "iheid_soir|hdlt": ["sans_objet", false], "iheid_soir|collex": ["souhaite", false], "iheid_soir|dlcc": ["souhaite", false], "iheid_soir|papeterie": ["souhaite", false], "iheid_soir|bellevue": ["souhaite", false], "iheid_soir|seujet": ["indispensable", false], "iheid_soir|ctn": ["souhaite", false], "iheid_soir|grange_canal": ["souhaite", false], "iheid_soir|clair_matin": ["souhaite", false], "patrouille_iheid|regm": ["sans_objet", false], "patrouille_iheid|mde": ["indispensable", false], "patrouille_iheid|mdp": ["indispensable", false], "patrouille_iheid|rothschild": ["indispensable", false], "patrouille_iheid|moynier": ["indispensable", false], "patrouille_iheid|barton": ["indispensable", false], "patrouille_iheid|reflexes": ["indispensable", false], "patrouille_iheid|rapports": ["indispensable", false], "patrouille_iheid|vehicule": ["souhaite", false], "patrouille_iheid|astreinte": ["sans_objet", false], "patrouille_iheid|supervision": ["sans_objet", false], "patrouille_iheid|admin_regm_jour": ["sans_objet", false], "patrouille_iheid|msf": ["indispensable", false], "patrouille_iheid|hdlt": ["indispensable", false], "patrouille_iheid|collex": ["sans_objet", false], "patrouille_iheid|dlcc": ["sans_objet", false], "patrouille_iheid|papeterie": ["sans_objet", false], "patrouille_iheid|bellevue": ["sans_objet", false], "patrouille_iheid|seujet": ["sans_objet", true], "patrouille_iheid|ctn": ["sans_objet", true], "patrouille_iheid|grange_canal": ["indispensable", false], "patrouille_iheid|clair_matin": ["indispensable", false], "patrouille_ergon|regm": ["sans_objet", false], "patrouille_ergon|mde": ["sans_objet", false], "patrouille_ergon|mdp": ["indispensable", false], "patrouille_ergon|rothschild": ["sans_objet", false], "patrouille_ergon|moynier": ["sans_objet", false], "patrouille_ergon|barton": ["sans_objet", false], "patrouille_ergon|reflexes": ["indispensable", false], "patrouille_ergon|rapports": ["indispensable", false], "patrouille_ergon|vehicule": ["souhaite", false], "patrouille_ergon|astreinte": ["sans_objet", false], "patrouille_ergon|supervision": ["sans_objet", false], "patrouille_ergon|admin_regm_jour": ["sans_objet", false], "patrouille_ergon|msf": ["indispensable", false], "patrouille_ergon|hdlt": ["sans_objet", false], "patrouille_ergon|collex": ["indispensable", false], "patrouille_ergon|dlcc": ["indispensable", false], "patrouille_ergon|papeterie": ["indispensable", false], "patrouille_ergon|bellevue": ["indispensable", false], "patrouille_ergon|seujet": ["indispensable", false], "patrouille_ergon|ctn": ["indispensable", false], "patrouille_ergon|grange_canal": ["sans_objet", true], "patrouille_ergon|clair_matin": ["sans_objet", true], "mdp_filtrage|regm": ["souhaite", false], "mdp_filtrage|mde": ["indispensable", false], "mdp_filtrage|mdp": ["indispensable", false], "mdp_filtrage|rothschild": ["indispensable", false], "mdp_filtrage|moynier": ["indispensable", false], "mdp_filtrage|barton": ["indispensable", false], "mdp_filtrage|reflexes": ["indispensable", false], "mdp_filtrage|rapports": ["indispensable", false], "mdp_filtrage|vehicule": ["sans_objet", false], "mdp_filtrage|astreinte": ["souhaite", false], "mdp_filtrage|supervision": ["sans_objet", false], "mdp_filtrage|admin_regm_jour": ["sans_objet", false], "mdp_filtrage|msf": ["sans_objet", false], "mdp_filtrage|hdlt": ["sans_objet", false], "mdp_filtrage|collex": ["sans_objet", false], "mdp_filtrage|dlcc": ["sans_objet", false], "mdp_filtrage|papeterie": ["sans_objet", false], "mdp_filtrage|bellevue": ["sans_objet", false], "mdp_filtrage|seujet": ["souhaite", false], "mdp_filtrage|ctn": ["sans_objet", false], "mdp_filtrage|grange_canal": ["souhaite", false], "mdp_filtrage|clair_matin": ["souhaite", false], "regm_nuit_we|regm": ["indispensable", false], "regm_nuit_we|mde": ["indispensable", false], "regm_nuit_we|mdp": ["indispensable", false], "regm_nuit_we|rothschild": ["indispensable", false], "regm_nuit_we|moynier": ["indispensable", false], "regm_nuit_we|barton": ["indispensable", false], "regm_nuit_we|reflexes": ["indispensable", false], "regm_nuit_we|rapports": ["indispensable", false], "regm_nuit_we|vehicule": ["souhaite", false], "regm_nuit_we|astreinte": ["souhaite", false], "regm_nuit_we|supervision": ["indispensable", true], "regm_nuit_we|admin_regm_jour": ["sans_objet", false], "regm_nuit_we|msf": ["indispensable", false], "regm_nuit_we|hdlt": ["sans_objet", false], "regm_nuit_we|collex": ["souhaite", false], "regm_nuit_we|dlcc": ["souhaite", false], "regm_nuit_we|papeterie": ["souhaite", false], "regm_nuit_we|bellevue": ["souhaite", false], "regm_nuit_we|seujet": ["indispensable", false], "regm_nuit_we|ctn": ["souhaite", false], "regm_nuit_we|grange_canal": ["souhaite", false], "regm_nuit_we|clair_matin": ["souhaite", false]}, "prereq": [{"id": "permis_b", "nom": "Permis de conduire valable", "postes": ["iheid_soir", "patrouille_iheid", "patrouille_ergon"], "note": "Vérification par RDZ à l'engagement et à chaque échéance (LCR art. 95 al. 1 let. e)"}], "agents": ["Lucas", "Patrick", "Antoine", "Julien", "Romain Y", "Mathieu G", "Killian", "Claude", "Florent W", "Joseph", "Anthony", "Jonas", "Nathanael", "Vincent", "Rodolphe"]};
+const ROLE_LABEL={responsable_site:"Lucas (responsable site IHEID)",responsable_ope:"Laurent (RH / responsable opé.)"};
+const KEY="rdz-formation-banc-essai-v1";
+let S={role:"responsable_site",tab:"agent",agent:DATA.agents[0],poste:DATA.postes[0].id,today:"",val:{},pre:{},hab:{},hideDone:false,open:{},sDom:"",sComps:null,sAgents:[],sStat:"acquis"};
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s)S=Object.assign(S,s);}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}};
+const today=()=>S.today||new Date().toISOString().slice(0,10);
+const plus2=d=>{const x=new Date(d+"T12:00:00");x.setFullYear(x.getFullYear()+2);return x.toISOString().slice(0,10);};
+const fr=d=>d?d.split("-").reverse().join(".") :"";
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const DOM=Object.fromEntries(DATA.domaines.map(d=>[d.id,d]));
+const niveau=(p,d)=>DATA.exig[p+"|"+d][0];
+const canValidate=d=>S.role==="responsable_ope"||S.role===DOM[d].role;
+let UNDO=null;
+function toast(t,undo){const e=document.getElementById("toast");e.innerHTML=esc(t)+(undo?'<button id="undo">Annuler</button>':"");e.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("show"),undo?6000:1800);}
+const isOk=(a,c)=>{const v=valOf(a,c);return v&&v.s==="acquis"&&!v.late;};
+const who=()=>S.role==="responsable_ope"?"Laurent":"Lucas";
+function bulk(items,status,msg){ // items: [[agent,compId]]
+  UNDO=JSON.stringify(S.val);let n=0;
+  items.forEach(([a,c])=>{const m=(S.val[a]=S.val[a]||{});if(status==="acquis"&&isOk(a,c))return;m[c]={s:status,date:today(),by:who()};n++;});
+  render();toast(msg.replace("{n}",n),true);}
+function valOf(a,c){const v=(S.val[a]||{})[c];if(!v)return null;return Object.assign({late:plus2(v.date)<today()},v);}
+function etat(a,p){
+  const cles=[];DATA.domaines.forEach(d=>{if(niveau(p,d.id)==="indispensable")d.comps.forEach(c=>{if(c.k)cles.push(c.id);});});
+  const ok=cles.filter(c=>{const v=valOf(a,c);return v&&v.s==="acquis"&&!v.late;}).length;
+  const pre=DATA.prereq.filter(x=>x.postes.includes(p));
+  const preOk=pre.every(x=>{const v=(S.pre[a]||{})[x.id];return v&&v.ok&&(!v.exp||v.exp>=today());});
+  const h=(S.hab[a]||{})[p]||null;
+  const pret=ok===cles.length&&preOk;
+  return{cles:cles.length,ok,pre,preOk,h,pret,kind:h==="habilite"?(pret?"hab":"hablate"):h==="retire"?"ret":pret?"pret":ok>0?"cours":"non"};
+}
+function render(){
+  document.querySelectorAll(".roles button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.role===S.role));
+  document.querySelectorAll("nav.tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===S.tab));
+  document.getElementById("today").value=today();
+  const m=document.getElementById("main");
+  m.innerHTML=S.tab==="agent"?vAgent():S.tab==="seance"?vSeance():S.tab==="plan"?vPlan():vRef();
+  save();
+}
+function vAgent(){
+  const a=S.agent,p=S.poste,P=DATA.postes.find(x=>x.id===p),e=etat(a,p);
+  let h=`<div class="layout"><div class="agents"><input type="search" id="q" placeholder="Chercher un agent" aria-label="Chercher un agent">`;
+  DATA.agents.forEach(n=>{const nb=DATA.postes.filter(x=>{const k=etat(n,x.id).kind;return k==="hab"||k==="pret";}).length;
+    h+=`<button data-agent="${esc(n)}" aria-current="${n===a}"><span>${esc(n)}</span>${nb?`<em>${nb} poste${nb>1?"s":""}</em>`:""}</button>`;});
+  h+=`</div><section class="panel"><h2>${esc(a)}</h2><p class="sub">Choisissez un poste pour voir ce qu’il exige et valider les compétences.</p><div class="postes">`;
+  DATA.postes.forEach(x=>{const k=etat(a,x.id).kind;h+=`<button data-poste="${x.id}" aria-pressed="${x.id===p}"><span class="dot ${k==="hablate"?"cours":k==="hab"?"hab":k==="pret"?"pret":k==="cours"?"cours":""}"></span>${esc(x.nom)}</button>`;});
+  h+=`</div>`;
+  const pct=e.cles?Math.round(e.ok/e.cles*100):100;
+  const titre=e.kind==="hablate"?"Habilité, mais à remettre à jour : compétence échue ou prérequis à revoir":e.h==="habilite"?"Habilité à ce poste":e.h==="retire"?"Habilitation retirée":e.pret?"Prêt : en attente de la décision d’habilitation":"Pas encore prêt";
+  const hint=`${e.ok} compétence${e.ok>1?"s":""} clé${e.ok>1?"s":""} sur ${e.cles} validée${e.cles>1?"s":""} et à jour`+(e.pre.length?` · prérequis ${e.preOk?"en règle":"à contrôler"}`:"");
+  const lo=S.role!=="responsable_ope";
+  h+=`<div class="verdict"><div><h3>${titre}</h3><p>${esc(P.horaire)} · ${esc(P.sites)}${P.fin?` · poste temporaire jusqu’au ${fr(P.fin)}`:""}</p><p>${hint}</p><div class="gauge"><i style="width:${pct}%"></i></div></div>
+   <div class="hab" title="${lo?"Décision réservée à Laurent":""}">${[["habilite","Habiliter"],["en_formation","En formation"],["retire","Retirer"]].map(([k,l])=>`<button class="btn ${e.h===k?"on "+k:""}" data-hab="${k}" ${lo?"disabled":""}>${l}</button>`).join("")}</div></div>`;
+  e.pre.forEach(x=>{const v=(S.pre[a]||{})[x.id]||{};const ok=v.ok&&(!v.exp||v.exp>=today());
+    h+=`<div class="prereq"><b>Prérequis : ${esc(x.nom)}</b><span class="state ${ok?"ok":"ko"}">${ok?"en règle":v.ok?"échu":"non contrôlé"}</span>
+    <label><input type="checkbox" data-pre="${x.id}" ${v.ok?"checked":""} ${lo?"disabled":""}> contrôlé</label>
+    <label>expire le <input type="date" data-preexp="${x.id}" value="${v.exp||""}" ${lo?"disabled":""}></label>
+    <span class="note" style="margin:0">${lo?"Contrôle réservé à Laurent. ":""}${esc(x.note)}</span></div>`;});
+  const ind=DATA.domaines.filter(d=>niveau(p,d.id)==="indispensable"),sou=DATA.domaines.filter(d=>niveau(p,d.id)==="souhaite");
+  const rest=[];ind.forEach(d=>{if(canValidate(d.id))d.comps.forEach(c=>{if(c.k&&!isOk(a,c.id))rest.push(c.id);});});
+  const ro=S.role==="planificateur";
+  const other=S.role==="responsable_ope"?0:ind.filter(d=>!canValidate(d.id)).reduce((n,d)=>n+d.comps.filter(c=>c.k&&!isOk(a,c.id)).length,0);
+  h+=`<div class="quick"><button class="qbtn" id="allkeys" ${rest.length&&!ro?"":"disabled"}>Valider toutes les clés restantes (${rest.length})</button>
+   <label class="switch"><input type="checkbox" id="hide" ${S.hideDone?"checked":""}> Masquer ce qui est déjà acquis</label>${other?`<span class="note" style="margin:0">${other} clé${other>1?"s":""} restante${other>1?"s":""} à valider par Laurent</span>`:""}</div>`;
+  const dom=(d,open)=>{const ks=d.comps.filter(c=>c.k),okk=ks.filter(c=>{const v=valOf(a,c.id);return v&&v.s==="acquis"&&!v.late;}).length;
+    const pr=DATA.exig[p+"|"+d.id][1];
+    const isOpen=S.open[d.id]!==undefined?S.open[d.id]:open;
+    const left=d.comps.filter(c=>!isOk(a,c.id)).length,can0=canValidate(d.id)&&!ro;
+    let s=`<details class="dom" data-dom="${d.id}" ${isOpen?"open":""}><summary><h3>${esc(d.nom)}</h3><span class="who">validé par ${d.role==="responsable_site"?"Lucas":"Laurent"}</span>${d.detail?`<span class="tag">liste type</span>`:""}${pr?`<span class="tag">proposition</span>`:""}${can0&&left?`<button class="domall" data-domall="${d.id}">Tout acquis</button>`:""}<span class="count ${okk===ks.length?"full":""}">${okk}/${ks.length} clés</span></summary>`;
+    if(S.hideDone&&!left)s+=`<div class="alldone">Tout est acquis dans ce domaine.</div>`;
+    d.comps.forEach(c=>{if(S.hideDone&&isOk(a,c.id))return;const v=valOf(a,c.id),can=canValidate(d.id)&&!ro;
+      s+=`<div class="comp ${c.k?"cle":""}"><div class="x">${esc(c.x)}</div><div class="choice">
+        <button data-c="${c.id}" data-d="${d.id}" data-s="acquis" class="${v&&v.s==="acquis"?"on acquis":""}" ${can?"":"disabled"} title="${can?"":"Réservé à "+(d.role==="responsable_site"?"Lucas ou Laurent":"Laurent")}">Acquis</button>
+        <button data-c="${c.id}" data-d="${d.id}" data-s="a_consolider" class="${v&&v.s==="a_consolider"?"on a_consolider":""}" ${can?"":"disabled"}>À consolider</button></div>
+        <div class="meta">${c.k?"Clé · ":""}${esc(c.src||"Source à préciser")}${v?` · validé le ${fr(v.date)} par ${esc(v.by)} · ${v.late?`<span class="late">recyclage échu le ${fr(plus2(v.date))}</span>`:`à recycler le ${fr(plus2(v.date))}`}`:""}</div></div>`;});
+    return s+`</details>`;};
+  h+=`<div class="section-title">Indispensable pour ce poste</div>`+ind.map((d,i)=>dom(d,i===0)).join("");
+  if(sou.length)h+=`<div class="section-title">Souhaité – élargit la polyvalence, sans conditionner l’habilitation</div>`+sou.map(d=>dom(d,false)).join("");
+  if(S.role==="planificateur")h+=`<p class="note">En planificateur, tout est en lecture seule.</p>`;
+  return h+`</section></div>`;
+}
+function vSeance(){
+  const ro=S.role==="planificateur";
+  const doms=DATA.domaines.filter(d=>ro||canValidate(d.id));
+  if(!S.sDom||!doms.find(d=>d.id===S.sDom))S.sDom=doms[0].id;
+  const d=DOM[S.sDom];
+  if(!S.sComps||!S.sComps.every(c=>d.comps.find(x=>x.id===c)))S.sComps=d.comps.filter(c=>c.k).map(c=>c.id);
+  let h=`<section class="panel"><h2>Séance groupée</h2><p class="sub">Après une formation ou une visite commentée : cochez les compétences vues et les agents présents, puis validez tout en un clic. Les exceptions se corrigent ensuite sur la fiche de l’agent.</p><div class="seance"><div>
+   <h3>1. Domaine</h3><select id="sdom">${doms.map(x=>`<option value="${x.id}" ${x.id===S.sDom?"selected":""}>${esc(x.nom)}</option>`).join("")}</select>
+   <h3 style="margin-top:16px">2. Compétences vues <button class="mini" data-sall="c">tout</button> · <button class="mini" data-snone="c">aucune</button> · <button class="mini" data-skeys="c">les clés</button></h3>`;
+  d.comps.forEach(c=>h+=`<label class="ck ${c.k?"k":""}"><input type="checkbox" data-sc="${c.id}" ${S.sComps.includes(c.id)?"checked":""}><span>${esc(c.x)}${c.k?' <small style="color:var(--red)">· clé</small>':""}</span></label>`);
+  h+=`</div><div><h3>3. Agents présents <button class="mini" data-sall="a">tous</button> · <button class="mini" data-snone="a">aucun</button></h3>`;
+  DATA.agents.forEach(n=>{const done=d.comps.filter(c=>S.sComps.includes(c.id)&&isOk(n,c.id)).length;
+    h+=`<label class="ck"><input type="checkbox" data-sa="${esc(n)}" ${S.sAgents.includes(n)?"checked":""}><span>${esc(n)}${done?` <small style="color:var(--muted)">· déjà ${done}/${S.sComps.length}</small>`:""}</span></label>`;});
+  const nb=S.sComps.length*S.sAgents.length;
+  h+=`</div></div><div class="recap"><span>Statut : <select id="sstat" style="width:auto;display:inline-block"><option value="acquis" ${S.sStat==="acquis"?"selected":""}>Acquis</option><option value="a_consolider" ${S.sStat==="a_consolider"?"selected":""}>À consolider</option></select> · date du ${fr(today())} · validé par ${who()}</span>
+   <button class="qbtn" id="sgo" ${nb&&!ro&&canValidate(S.sDom)?"":"disabled"}>Valider ${S.sComps.length} compétence${S.sComps.length>1?"s":""} pour ${S.sAgents.length} agent${S.sAgents.length>1?"s":""}</button></div>
+   ${ro?'<p class="note">En planificateur, tout est en lecture seule.</p>':""}</section>`;
+  return h;
+}
+function vPlan(){
+  let h=`<section class="panel"><h2>Qui peut tenir quel poste</h2><p class="sub">La vue de Guillaume pour établir les plannings. « Prêt » : toutes les compétences clés sont validées, l’habilitation reste à prononcer par Laurent.</p><div class="scroll"><table class="plan"><thead><tr><th>Agent</th>`;
+  DATA.postes.forEach(p=>h+=`<th>${esc(p.nom)}</th>`);h+=`</tr></thead><tbody>`;
+  DATA.agents.forEach(a=>{h+=`<tr><td><button class="ghost" data-open="${esc(a)}" style="border:0;padding:0;font-weight:600">${esc(a)}</button></td>`;
+    DATA.postes.forEach(p=>{const e=etat(a,p.id);
+      h+=`<td>${e.kind==="hab"?`<span class="chip hab">Habilité</span>`:e.kind==="hablate"?`<span class="chip ret">Habilité · à recycler</span>`:e.kind==="ret"?`<span class="chip ret">Retiré</span>`:e.kind==="pret"?`<span class="chip pret">Prêt</span>`:e.kind==="cours"?`<span class="chip cours">${e.ok}/${e.cles}</span>`:`<span class="chip non">–</span>`}</td>`;});h+=`</tr>`;});
+  return h+`</tbody></table></div><p class="note">Cliquez sur un nom pour ouvrir sa fiche.</p></section>`;
+}
+function vRef(){
+  let h=`<section class="panel"><h2>Exigences par poste</h2><p class="sub">Repris du tableau rempli le 25.11.2026. I = indispensable, S = souhaité.</p><div class="scroll"><table class="plan matrix"><thead><tr><th>Domaine</th>`;
+  DATA.postes.forEach(p=>h+=`<th>${esc(p.nom)}</th>`);h+=`</tr></thead><tbody>`;
+  DATA.domaines.forEach(d=>{h+=`<tr><td>${esc(d.nom)}</td>`;DATA.postes.forEach(p=>{const v=niveau(p.id,d.id);h+=`<td>${v==="indispensable"?`<span class="m-i">I</span>`:v==="souhaite"?`<span class="m-s">S</span>`:"–"}</td>`;});h+=`</tr>`;});
+  return h+`</tbody></table></div></section>`;
+}
+document.addEventListener("click",ev=>{
+  const t=ev.target.closest("button,input[type=checkbox]");if(!t)return;
+  if(t.id==="undo"){if(UNDO){S.val=JSON.parse(UNDO);UNDO=null;render();toast("Annulé");}return;}
+  if(t.id==="allkeys"){const items=[];DATA.domaines.forEach(d=>{if(niveau(S.poste,d.id)==="indispensable"&&canValidate(d.id))d.comps.forEach(c=>{if(c.k)items.push([S.agent,c.id]);});});bulk(items,"acquis","{n} compétences clés validées");return;}
+  if(t.id==="hide"){S.hideDone=t.checked;render();return;}
+  if(t.dataset.domall){ev.preventDefault();ev.stopPropagation();S.open[t.dataset.domall]=true;bulk(DOM[t.dataset.domall].comps.map(c=>[S.agent,c.id]),"acquis","{n} compétences validées");return;}
+  if(t.dataset.sc){const c=t.dataset.sc;S.sComps=t.checked?[...new Set([...S.sComps,c])]:S.sComps.filter(x=>x!==c);render();return;}
+  if(t.dataset.sa){const a=t.dataset.sa;S.sAgents=t.checked?[...new Set([...S.sAgents,a])]:S.sAgents.filter(x=>x!==a);render();return;}
+  if(t.dataset.sall){if(t.dataset.sall==="c")S.sComps=DOM[S.sDom].comps.map(c=>c.id);else S.sAgents=[...DATA.agents];render();return;}
+  if(t.dataset.snone){if(t.dataset.snone==="c")S.sComps=[];else S.sAgents=[];render();return;}
+  if(t.dataset.skeys){S.sComps=DOM[S.sDom].comps.filter(c=>c.k).map(c=>c.id);render();return;}
+  if(t.id==="sgo"){const items=[];S.sAgents.forEach(a=>S.sComps.forEach(c=>items.push([a,c])));bulk(items,S.sStat,"{n} validations enregistrées");return;}
+  if(t.dataset.role){S.role=t.dataset.role;if(S.role==="planificateur"&&S.tab==="agent")S.tab="plan";render();return;}
+  if(t.dataset.tab){S.tab=t.dataset.tab;render();return;}
+  if(t.dataset.agent){S.agent=t.dataset.agent;render();return;}
+  if(t.dataset.open){S.agent=t.dataset.open;S.tab="agent";render();window.scrollTo(0,0);return;}
+  if(t.dataset.poste){S.poste=t.dataset.poste;render();return;}
+  if(t.id==="reset"){if(confirm("Effacer toutes les validations de test ?")){S.val={};S.pre={};S.hab={};render();toast("Tout est effacé");}return;}
+  if(t.dataset.hab){const m=(S.hab[S.agent]=S.hab[S.agent]||{});m[S.poste]=m[S.poste]===t.dataset.hab?null:t.dataset.hab;render();toast(m[S.poste]?"Décision enregistrée":"Décision annulée");return;}
+  if(t.dataset.c){const m=(S.val[S.agent]=S.val[S.agent]||{}),cur=m[t.dataset.c];
+    if(cur&&cur.s===t.dataset.s){delete m[t.dataset.c];toast("Validation retirée");}
+    else{m[t.dataset.c]={s:t.dataset.s,date:today(),by:S.role==="responsable_ope"?"Laurent":"Lucas"};toast(t.dataset.s==="acquis"?"Compétence acquise":"À consolider");}
+    render();return;}
+  if(t.dataset.pre){const m=(S.pre[S.agent]=S.pre[S.agent]||{});m[t.dataset.pre]=Object.assign(m[t.dataset.pre]||{},{ok:t.checked});render();}
+});
+document.addEventListener("change",ev=>{const t=ev.target;
+  if(t.id==="today"){S.today=t.value;render();toast("Date du jour : "+fr(today()));}
+  if(t.id==="sdom"){S.sDom=t.value;S.sComps=null;render();}
+  if(t.id==="sstat"){S.sStat=t.value;render();}
+  if(t.dataset.preexp){const m=(S.pre[S.agent]=S.pre[S.agent]||{});m[t.dataset.preexp]=Object.assign(m[t.dataset.preexp]||{},{exp:t.value});render();}
+});
+document.addEventListener("input",ev=>{if(ev.target.id==="q"){const q=ev.target.value.toLowerCase();document.querySelectorAll(".agents button").forEach(b=>b.hidden=!b.dataset.agent.toLowerCase().includes(q));}});
+document.addEventListener("toggle",ev=>{const d=ev.target;if(d.matches&&d.matches("details.dom")){S.open[d.dataset.dom]=d.open;save();}},true);
+render();
+</script>
+</body>
+</html>
