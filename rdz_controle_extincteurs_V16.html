@@ -660,7 +660,8 @@ const SITES = [
   {id:'MDE',       lib:'Maison des Étudiants \u00b7 Avenue de France 20-22, 1202 Genève'},
   {id:'MDP',       lib:'Maison de la Paix'},
   {id:'MOYNIER',   lib:'Site Moynier'},
-  {id:'ROTHSCHILD',lib:'Site Rothschild'}
+  {id:'ROTHSCHILD',lib:'Site Rothschild'},
+  {id:'BARTON',    lib:'Villa Barton \u00b7 Pavillon AJF et restaurant'}
 ];
 
 // § 6 de la procédure — l'ordre et les libellés suivent le tableau des points de contrôle
@@ -715,6 +716,19 @@ const TYPES = ['MP 6 BIO','CO2/5','PP2','Eau + additif','CO₂','Poudre ABC','Po
    d'étudiants de la MDE : ils font partie de l'inventaire remis par le prestataire mais
    ne sont pas accessibles à l'agent, et sont donc exclus du périmètre de ronde. */
 const PARC_REF = {
+ /* BARTON — pavillon AJF et restaurant, relevé photo de L. Gimenez du 30.11.2026.
+          Numéros provisoires BARTON-A-xxx, à remplacer par les numéros gravés lors de la
+          1re ronde. Types des deux appareils en coffret (entrée et salle) non visibles : à
+          compléter. Couvertures anti-feu de la cuisine manquantes au 30.11.2026 (rapport du
+          même jour) : une couverture attendue, nombre à confirmer. */
+ BARTON:[
+  ['BARTON-A-001','AJF','REZ','Entrée AJF — pied de l\u2019escalier, à côté des WC (coffret)','','',0],
+  ['BARTON-A-002','AJF','REZ','Salle AJF — derrière l\u2019écran géant (coffret)','','',0],
+  ['BARTON-A-003','AJF','REZ','Cuisine du restaurant','CO\u2082','',['Cuisine restaurant (nombre à confirmer)']],
+  ['BARTON-A-004','AJF','REZ','Local équipement du salon','CO2/5','2023',0],
+  ['BARTON-A-005','AJF','SOUS-SOL','Local ventilation','CO2/5','2023',0],
+  ['BARTON-A-006','AJF','SOUS-SOL','Local SONO','CO2/5','2023',0]
+ ],
  REGM:[
   /* --- MORILLON --- */
   ['REGM-M-001','MORILLON','8 EME','Sortie balade','','',0],
@@ -972,12 +986,12 @@ const PARC_REF = {
    appareils manquants sont réinjectés dans les bases déjà existantes.
    Les appareils déjà présents ne sont jamais écrasés : vos corrections
    faites à la main dans l'onglet Parc sont conservées. */
-const PARC_VERSION = 4;
+const PARC_VERSION = 5;
 
 /* Version de l'application, affichée à l'accueil et reportée en pied de chaque rapport.
    À incrémenter à chaque livraison, avec sa date, pour savoir quelle version a produit quoi. */
-const APP_VERSION = 'V15';
-const APP_DATE    = '24.09.2026';
+const APP_VERSION = 'V17';
+const APP_DATE    = '30.11.2026';
 
 /* Périodicité attendue des rondes, en jours. Sert au suivi « à jour / à faire »
    affiché à l'accueil : contrôle mensuel des extincteurs sur les sites IHEID. */
@@ -1200,7 +1214,7 @@ const suggNiv = noks => noks.some(p=>p.niv==='crit')?'crit':noks.some(p=>p.niv==
 /* Sens de parcours de la ronde, par site.
    'desc' = on part du dernier étage et on descend, sous-sol en fin de parcours.
    Sites non listés : parcours ascendant (rez vers les étages). */
-const SENS_RONDE = { REGM:'desc', MDE:'desc' };
+const SENS_RONDE = { REGM:'desc', MDE:'desc', BARTON:'desc' };
 /* MDP (Maison de la Paix) : sens à définir à la réception de son parc. */
 
 /* Ordre de parcours des bâtiments ou entrées, par site. Explicite et non alphabétique :
